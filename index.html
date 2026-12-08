@@ -311,7 +311,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;
   try{localStorage.setItem('lang',l)}catch(e){}}
 $$('#lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-setLang(saved||'de');
+setLang(saved||((navigator.languages||[navigator.language||'']).some(x=>String(x).toLowerCase().startsWith('de'))?'de':'en'));
 // split hero name
 $$('.hcopy .w').forEach(w=>{w.innerHTML=[...w.textContent].map(c=>`<span class="ch">${c}</span>`).join('')});
 // timecodes
