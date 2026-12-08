@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -52,7 +52,7 @@ nav .rec{display:inline-flex;align-items:center;gap:8px;font-size:14px}
 #lang button:focus-visible{outline:2px solid var(--lime)}
 nav{top:30px!important}
 </style>
-<div id="lang" role="group" aria-label="Language"><span id="langl">Language</span><button data-l="en" aria-pressed="true">EN</button><button data-l="de" aria-pressed="false">DE</button></div>
+<div id="lang" role="group" aria-label="Language"><span id="langl">Sprache</span><button data-l="de" aria-pressed="true">DE</button><button data-l="en" aria-pressed="false">EN</button></div>
 <nav><b>Naga Amruth</b><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><span class="rec"><span class="dot"></span>Open to work</span></nav>
 
 <style>
@@ -311,7 +311,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;
   try{localStorage.setItem('lang',l)}catch(e){}}
 $$('#lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-setLang(saved||((navigator.language||'').startsWith('de')?'de':'en'));
+setLang(saved||'de');
 // split hero name
 $$('.hcopy .w').forEach(w=>{w.innerHTML=[...w.textContent].map(c=>`<span class="ch">${c}</span>`).join('')});
 // timecodes
